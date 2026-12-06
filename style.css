@@ -130,3 +130,14 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* saved restaurant list */
+#restaurantList {
+  max-width: 550px;
+  margin: 20px auto;
+}
+
+/* restaurant heart button */
+#restaurantForm .heart {
+  font-size: 11px;
+}

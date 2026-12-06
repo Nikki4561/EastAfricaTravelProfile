@@ -81,6 +81,32 @@
 </select>
 
 <div id="memoryList"></div>
+    
+      <h2>♡ My Favorite Restaurants</h2>
+      <p>Save your favorite places to eat while traveling!</p>
+
+      <form id="restaurantForm">
+        <label for="restaurantCountry">Country:</label>
+        <select id="restaurantCountry" required>
+          <option value="">Choose a country</option>
+          <option>Tanzania</option>
+          <option>Kenya</option>
+          <option>Seychelles</option>
+          <option>Mauritius</option>
+        </select>
+
+        <label for="restaurantName">Restaurant Name:</label>
+        <input type="text" id="restaurantName" required />
+
+        <label for="favoriteDish">Favorite Dish:</label>
+        <input type="text" id="favoriteDish" />
+
+        <button type="submit" class="heart">Save Restaurant</button>
+      </form>
+
+      <h2>♡ My Saved Restaurants</h2>
+      <div id="restaurantList"></div>
+
     </main>
 
     <script src="memoryManager.js"></script>

@@ -34,6 +34,11 @@ function showMemories() {
     deleteButton.textContent = "Delete Memory";
 
     deleteButton.addEventListener("click", function () {
+      // confirm b4 deleting mem
+      if (!confirm("Are you sure you want to delete this memory?")) {
+        return;
+      }
+
       if (manager.deleteMemory(index)) {
         memories = manager.getMemories();
         showMemories();
@@ -84,3 +89,69 @@ showMemories();
 // updates mem when country changes
 document.getElementById("filterCountry")
   .addEventListener("change", showMemories);
+
+
+// saved restaurants
+const restaurantForm = document.getElementById("restaurantForm");
+const restaurantList = document.getElementById("restaurantList");
+
+let restaurants = JSON.parse(localStorage.getItem("restaurants") || "[]");
+
+// show saved restaurants
+function showRestaurants() {
+  restaurantList.innerHTML = "";
+
+  restaurants.forEach(function (item, index) {
+    const card = document.createElement("div");
+    card.className = "memory-card";
+
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+
+    const details = document.createElement("p");
+    details.textContent = item.country;
+
+    const dish = document.createElement("p");
+    dish.textContent = "Favorite Dish: " + (item.dish || "Not added");
+
+    const button = document.createElement("button");
+    button.textContent = "Delete Restaurant";
+
+    button.addEventListener("click", function () {
+      if (confirm("Delete this restaurant?")) {
+        restaurants.splice(index, 1);
+        localStorage.setItem("restaurants", JSON.stringify(restaurants));
+        showRestaurants();
+      }
+    });
+
+    card.appendChild(title);
+    card.appendChild(details);
+    card.appendChild(dish);
+    card.appendChild(button);
+    restaurantList.appendChild(card);
+  });
+}
+
+// save new restaurant
+restaurantForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const country = document.getElementById("restaurantCountry").value;
+  const name = document.getElementById("restaurantName").value.trim();
+  const dish = document.getElementById("favoriteDish").value.trim();
+
+  if (!country || !name) {
+    alert("Please enter a country and restaurant name!");
+    return;
+  }
+
+  restaurants.push({ country, name, dish });
+
+  localStorage.setItem("restaurants", JSON.stringify(restaurants));
+
+  showRestaurants();
+  restaurantForm.reset();
+});
+
+showRestaurants();
