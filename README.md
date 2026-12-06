@@ -43,3 +43,13 @@ pull requests into main.
 ### Storage
 
 Travel memories are saved in browser local storage.
+
+
+## Sprint 3 - Final Sprint
+
+- Added confirmation before deleting travel memories.
+- Added a favorite restaurant section.
+- Users can save restaurants by country and favorite dish.
+- Users can delete saved restaurants.
+- Restaurant information is saved using localStorage.
+- Improved the final website design.
